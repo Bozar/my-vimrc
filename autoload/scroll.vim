@@ -11,16 +11,17 @@ const NO: number = -1
 const UNKNOWN: number = 0
 
 export def Bind(): void
-	if winnr('$') !=# BOT_WIN_NR
+	# Turn OFF `scrollbind` by default as a safe net.
+	const LAST_WIN_NR: number = winnr('$')
+	if LAST_WIN_NR !=# BOT_WIN_NR
+		SetBindOff(range(1, LAST_WIN_NR))
 		return
 	endif
 	const CUR_WIN_NR: number = winnr()
 	if IsBind()
-		SetBindOff()
-		unsilent echo 'Scrollbind: OFF'
+		SetBindOff(WIN_NRS)
 	else
-		SetBindOn()
-		unsilent echo 'Scrollbind: ON'
+		SetBindOn(WIN_NRS)
 	endif
 	execute ':' .. CUR_WIN_NR .. 'wincmd w'
 enddef
@@ -46,19 +47,22 @@ def IsBind(): bool
 	return bind_stat >= UNKNOWN
 enddef
 
-def SetBindOff(): void
-	for i: number in WIN_NRS
+def SetBindOff(win_nrs: list<number>): void
+	for i: number in win_nrs
 		execute ':' .. i .. 'wincmd w'
 		set noscrollbind
 	endfor
+	unsilent echo 'Scrollbind: OFF'
 enddef
 
-def SetBindOn(): void
-	for i: number in WIN_NRS
+def SetBindOn(win_nrs: list<number>): void
+	for i: number in win_nrs
 		execute ':' .. i .. 'wincmd w'
 		ST.SaveState()
+		set noscrollbind
 		normal! gg
 		set scrollbind
 		ST.LoadState()
 	endfor
+	unsilent echo 'Scrollbind: ON'
 enddef
