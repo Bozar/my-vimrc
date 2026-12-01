@@ -52,16 +52,14 @@ endif
 
 ```
 vim: set ft=ai_chat:
-
-LIST_[I]SSUE {{{1
-
+LIST_ISSUE {{{1
 ===BEGIN_LIST_[I]SSUE
-Print all open issues related to this session.
+Print all open issues related to this session in a numbered list.
 ===END_LIST_[I]SSUE
-
-EXPORT_[HTML] {{{1
-
-===BEGIN_EXPORT_[HTML]
-Convert the exported zip file to HTML, then delete the zip file.
-===END_EXPORT_[HTML]
+REVIEW_INSTRUCTION {{{1
+===BEGIN_[R]EVIEW_INSTRUCTION
+List where my instruction was ambiguous or silent and the choice shows in the result. For each: [agent's choice], [the alternative], [a one-line instruction edit]. Order by impact; at most five; skip anything affecting only wording or style.
+===END_[R]EVIEW_INSTRUCTION
+CHAT {{{1
+===BEGIN_[C]HAT
 ```
