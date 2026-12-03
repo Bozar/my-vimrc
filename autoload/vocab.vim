@@ -18,25 +18,15 @@ export def MoveCursor(): void
 	ST.LoadState()
 enddef
 
-export def SwitchTab(is_normal: bool): void
-	var ln_0: number
-	var ln_1: number
-	if is_normal
-		ln_0 = line('.')
-		ln_1 = line('.')
-	else
-		ln_0 = line("'<")
-		ln_1 = line("'>")
-	endif
-
+export def SwitchTab(begin: number, end: number): void
 	ST.SaveState()
-	execute ':' .. ln_0
+	execute ':' .. begin
 	execute 'normal! 0'
-	if search('\t', 'c', ln_1) ># 0
-		execute ':' .. ln_0 .. ',' .. ln_1 .. 's/'
+	if search('\t', 'c', end) ># 0
+		execute ':' .. begin .. ',' .. end .. 's/'
 			.. '\t/' .. PLACEHOLDER_TAB .. '/g'
-	elseif search(PLACEHOLDER_TAB, 'c', ln_1) ># 0
-		execute ':' .. ln_0 .. ',' .. ln_1 .. 's/'
+	elseif search(PLACEHOLDER_TAB, 'c', end) ># 0
+		execute ':' .. begin .. ',' .. end .. 's/'
 			.. PLACEHOLDER_TAB .. '/\t' .. '/g'
 	endif
 	ST.LoadState()
@@ -44,4 +34,12 @@ enddef
 
 export def CopyWord(): void
 	@* = substitute(getline('.'), PATTERN_WORD, '\1', '')
+enddef
+
+export def PasteLine(): void
+	execute ':s/\t\t/\t' .. @* .. '\t/e'
+enddef
+
+export def FormatWord(begin: number, end: number): void
+	execute ':' .. begin .. ',' .. end .. 's/$/\t\t' .. @" .. '/e'
 enddef
