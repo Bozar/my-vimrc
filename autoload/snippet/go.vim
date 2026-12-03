@@ -3,7 +3,7 @@ vim9script
 export const ABBREVIATION: dict<any> = {
 	'vv;': 'var',
 	'cc;': 'const',
-	'sl;': '[]<esc>h',
+	'll;': '[]<esc>h',
 	'mm;': 'map[]%P%<esc>hF[',
 	'fuy;': 'func () (%P%)<esc>h2F(',
 	'tt;': 'true<esc>h',

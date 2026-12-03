@@ -2,17 +2,17 @@ vim9script
 
 export const ABBREVIATION: dict<any> = {
 	'vv;': 'local',
-	'vc;': 'readonly',
-	'kr;': 'return<esc>h',
-	'kc;': 'continue<esc>h',
-	'kb;': 'break<esc>h',
-	'kd;': '# shellcheck disable=SC<esc>h',
+	'cc;': 'readonly',
+	'rt;': 'return<esc>h',
+	'ct;': 'continue<esc>h',
+	'bk;': 'break<esc>h',
+	'db;': '# shellcheck disable=SC<esc>h',
 }
 
 export const TEXT_BLOCK: dict<any> = {
 	'jj;': [
 		'#! %FS%usr%FS%bin%FS%bash',
-		'%I%',
+		'%I%%P%',
 		'',
 		'main() {',
 		'}',
@@ -24,17 +24,17 @@ export const TEXT_BLOCK: dict<any> = {
 		'}',
 	],
 	'if;': [
-		'if %I%; then',
+		'if %I%%P%; then',
 		'#elif ; then',
 		'#else',
 		'fi',
 	],
 	'for;': [
-		'for %I% in %P%; do',
+		'for %I%%P% in %P%; do',
 		'done',
 	],
 	'sw;': [
-		'case %I% in',
+		'case %I%%P% in',
 		'%S%%P%)',
 		'%S%;;',
 		'%S%#*)',
@@ -42,7 +42,7 @@ export const TEXT_BLOCK: dict<any> = {
 		'esac',
 	],
 	'wh;': [
-		'while %I%; do',
+		'while %I%%P%; do',
 		'done',
 	],
 }
