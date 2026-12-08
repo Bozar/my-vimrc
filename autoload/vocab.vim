@@ -37,7 +37,8 @@ export def CopyWord(): void
 enddef
 
 export def PasteLine(): void
-	execute ':s/\t\t/\t' .. @* .. '\t/e'
+	const LINE: string = substitute(@*, '\%x00', ' ', 'g')
+	execute ':s/\t\t/\t' .. LINE .. '\t/e'
 enddef
 
 export def FormatWord(begin: number, end: number): void
