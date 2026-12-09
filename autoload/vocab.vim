@@ -8,13 +8,13 @@ const PATTERN_WORD: string = '\v^#* *(.{-})(\t|-\>).*$'
 export def MoveCursor(): void
 	ST.SaveState()
 	execute 'normal! 0'
-	if search('\t.', 'ce', line('.')) ># 0
-		ST.DropState()
-		return
-	elseif search(PLACEHOLDER_TAB .. '.', 'ce', line('.')) ># 0
-		ST.DropState()
-		return
-	endif
+	const SEPARATOR: list<string> = ['\t', PLACEHOLDER_TAB]
+	for i: string in SEPARATOR
+		if search(i .. '\zs.', 'ce', line('.')) ># 0
+			ST.DropState()
+			return
+		endif
+	endfor
 	ST.LoadState()
 enddef
 

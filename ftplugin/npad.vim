@@ -10,32 +10,32 @@ setlocal nobuflisted
 setlocal foldmethod=marker
 
 nnoremap <buffer> <silent> <cr>
-		\ :call <sid>NP.SearchText(v:false, v:false)<cr>
+	\ :call <sid>NP.SearchText(v:false, v:false)<cr>
 vnoremap <buffer> <silent> <cr>
-		\ y:call <sid>NP.SearchText(v:true, v:false)<cr>
+	\ y:call <sid>NP.SearchText(v:true, v:false)<cr>
 
 nnoremap <buffer> <silent> <leader><cr>
-		\ :call <sid>NP.SearchText(v:false, v:true)<cr>
+	\ :call <sid>NP.SearchText(v:false, v:true)<cr>
 vnoremap <buffer> <silent> <leader><cr>
-		\ y:call <sid>NP.SearchText(v:true, v:true)<cr>
+	\ y:call <sid>NP.SearchText(v:true, v:true)<cr>
 
 nnoremap <buffer> <silent> <leader>ff
-		\ :call <sid>TF.SaveLoadText()<cr>
+	\ :call <sid>TF.SaveLoadText()<cr>
 nnoremap <buffer> <silent> <leader>fe
-		\ :call <sid>NP.ExploreLine()<cr>
+	\ :call <sid>NP.ExploreLine()<cr>
 
 nnoremap <buffer> <silent> <leader>fc
-		\ :call <sid>NP.ExecuteLine(v:true)<cr>
+	\ :call <sid>NP.ExecuteLine(v:true)<cr>
 vnoremap <buffer> <silent> <leader>fc
-		\ y:call <sid>NP.ExecuteLine(v:false)<cr>
+	\ y:call <sid>NP.ExecuteLine(v:false)<cr>
 
 nnoremap <buffer> <silent> <leader>fa
-		\ :call <sid>NP.ArgaddLine(v:true)<cr>
+	\ :call <sid>NP.ArgaddLine(v:true)<cr>
 vnoremap <buffer> <silent> <leader>fa
-		\ <esc>:call <sid>NP.ArgaddLine(v:false)<cr>
+	\ <esc>:call <sid>NP.ArgaddLine(v:false)<cr>
 
 nnoremap <buffer> <silent> <leader>fd
-		\ :call <sid>NP.GtdLine()<cr>
+	\ :call <sid>NP.GtdLine()<cr>
 
 augroup temp_npad
 	autocmd!

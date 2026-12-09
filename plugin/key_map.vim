@@ -173,20 +173,17 @@ vnoremap <unique> ; :
 # :h command-line-window
 nnoremap <unique> <leader>; q:
 vnoremap <unique> <leader>; q:
-
 nnoremap <unique> <leader>/ q/
 
 # Move in a line.
 nnoremap <unique> <c-n> ;
 nnoremap <unique> <c-p> ,
-
 vnoremap <unique> <c-n> ;
 vnoremap <unique> <c-p> ,
 
 # Move between lines.
 nnoremap <unique> <c-j> gj
 nnoremap <unique> <c-k> gk
-
 vnoremap <unique> <c-j> gj
 vnoremap <unique> <c-k> gk
 

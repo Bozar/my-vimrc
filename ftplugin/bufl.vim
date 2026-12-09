@@ -12,17 +12,17 @@ setlocal noswapfile
 setlocal nobuflisted
 
 nnoremap <buffer> <silent> <cr>
-		\ :call <sid>BL.OpenWindow(<sid>BL.GetBufferNumber())<cr>
+	\ :call <sid>BL.OpenWindow(<sid>BL.GetBufferNumber())<cr>
 nnoremap <buffer> <silent> s
-		\ :call <sid>BL.SplitOpenWindow(<sid>BL.GetBufferNumber())<cr>
+	\ :call <sid>BL.SplitOpenWindow(<sid>BL.GetBufferNumber())<cr>
 nnoremap <buffer> <silent> o
-		\ :call <sid>LT.OpenByPrompt(<sid>BL.GetBufferNumber())<cr>
+	\ :call <sid>LT.OpenByPrompt(<sid>BL.GetBufferNumber())<cr>
 nnoremap <buffer> <silent> t
-		\ :call <sid>LT.OpenTab(<sid>BL.GetBufferNumber())<cr>
+	\ :call <sid>LT.OpenTab(<sid>BL.GetBufferNumber())<cr>
 
 nnoremap <buffer> <silent> d
-		\ :call <sid>BL.DeleteBuffer()<cr>
-		\ :call <sid>BL.RefreshBufferList()<cr>
+	\ :call <sid>BL.DeleteBuffer()<cr>
+	\ :call <sid>BL.RefreshBufferList()<cr>
 
 augroup temp_bufl
 	autocmd!
