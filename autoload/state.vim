@@ -18,7 +18,7 @@ export def SaveState(): void
 		SAVED_STATE[FOLD] = &foldenable
 		SAVED_STATE[WIN] = winsaveview()
 		SAVED_STATE[REGISTER] = @"
-		setlocal nofoldenable
+		set nofoldenable
 	endif
 	SAVED_STATE[COUNT] += 1
 enddef
@@ -38,6 +38,9 @@ export def LoadState(): void
 	endif
 enddef
 
+# Reset `foldenable`. Set `SAVED_STATE[COUNT]` to `-1`, which forbids loading.
+# Leave other stat as is.
 export def DropState(): void
+	&foldenable = SAVED_STATE[FOLD]
 	SAVED_STATE[COUNT] = -1
 enddef
