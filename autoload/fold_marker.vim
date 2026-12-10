@@ -4,9 +4,10 @@ const PATTERN_BRACKET: string = '\v\c\s+\{{3}\d*$'
 const PATTERN_MARKDOWN: string = '\v\c^\#+\s+'
 
 export def EditFoldMarker(file_type: string): void
+	# It makes sense to turn on `foldenable` when calling this function.
+	set foldenable
 	const FOLD_LEVEL: number = max([foldlevel('.'), 1])
 	const LINE_TEXT: string = getline('.')
-
 	if file_type ==# 'markdown'
 		EditMarkerMarkdown(LINE_TEXT, FOLD_LEVEL)
 	else
