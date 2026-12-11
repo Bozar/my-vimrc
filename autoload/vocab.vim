@@ -42,5 +42,5 @@ export def PasteLine(): void
 enddef
 
 export def FormatWord(begin: number, end: number): void
-	execute ':' .. begin .. ',' .. end .. 's/$/\t\t' .. @" .. '/e'
+	execute ':' .. begin .. ',' .. end .. 's/$/\t\t/e'
 enddef
