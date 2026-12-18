@@ -34,6 +34,18 @@ export def AddLabel(): void
 		.. HEAD_END .. MARKER .. '/'
 enddef
 
+# NOTE: Expand this function if I need to clear text outside `chat` block.
+export def ClearChat(): void
+	const LABEL: string = '^' .. HEAD_BEGIN .. '\[C\]HAT$'
+	const LINE_NR: number = search(LABEL, 'cnw')
+	if (LINE_NR ==# 0) || (LINE_NR ==# line('$'))
+		return
+	endif
+	ST.SaveState()
+		execute ':/' .. LABEL .. '/+1,$ d _'
+	ST.LoadState()
+enddef
+
 # Google AI teaches me a clever trick to nest `[]` inside `[]`: `[][]`.
 # REFER: `:h /\]`.
 def GetMarker(): string

@@ -4,6 +4,8 @@ import autoload 'ai_chat.vim' as AI
 
 nnoremap <buffer> <silent> <cr>
 	\ :call <sid>AI.CopySnippet()<cr>
+nnoremap <buffer> <silent> <c-cr>
+	\ :call <sid>AI.ClearChat()<cr>
 
 nnoremap <buffer> <silent> <leader>fc
 	\ :call <sid>AI.AddLabel()<cr>
