@@ -49,6 +49,7 @@ set showtabline=2
 
 set nonumber
 set relativenumber
+set nrformats=unsigned
 set linebreak
 # Do not break at `Tab`s.
 set breakat=\ !@*-+;:,./?
