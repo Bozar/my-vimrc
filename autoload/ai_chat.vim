@@ -10,6 +10,7 @@ import autoload 'state.vim' as ST
 const HEAD_BEGIN: string = '===BEGIN_'
 const HEAD_END: string = '===END_'
 const MAX_MARKER_PER_LINE: number = 5
+const MARKER_CHAT: string = '[C]HAT'
 
 export def CopySnippet(): void
 	const RAW_MARKER: string = GetMarker()
@@ -25,6 +26,8 @@ export def CopySnippet(): void
 	unsilent const INPUT: string = input(join(PROMPT, "\n") .. "\n> ")
 	if has_key(INPUT_TO_MARKER, INPUT)
 		CopyLine(INPUT_TO_MARKER[INPUT])
+	else
+		CopyLine(MARKER_CHAT)
 	endif
 enddef
 
