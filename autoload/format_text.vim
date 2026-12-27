@@ -25,8 +25,6 @@ export def AutoFormat(
 		LC.AutoFormat()
 	elseif (file_type ==# 'go') && GO.IsAvailable()
 		GO.AutoFormat()
-	elseif file_type ==# 'snippet'
-		SNP.AutoFormat()
 	else
 		FormatDefaultText(NR_LINE_SPACE, placeholder)
 	endif
