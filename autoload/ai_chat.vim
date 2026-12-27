@@ -53,7 +53,7 @@ enddef
 # REFER: `:h /\]`.
 def GetMarker(): string
 	ST.SaveState()
-	const SAV_REG: string = @a
+	const SAVE_REG: string = @a
 	@a = ''
 	const PATTERN: string =
 		'^' .. HEAD_BEGIN .. '[][:upper:][:digit:]_[]\+$'
@@ -63,7 +63,7 @@ def GetMarker(): string
 	ST.LoadState()
 
 	const OUTPUT: string = @a
-	@a = SAV_REG
+	@a = SAVE_REG
 	return OUTPUT
 enddef
 
@@ -98,10 +98,20 @@ def CopyLine(marker: string): void
 	if search(PAT_BEGIN, 'cnw') ==# 0
 		return
 	endif
+	const SAVE_REG: string = @a
 	if search(PAT_END, 'cnw') ==# 0
-		silent execute ':/' .. PAT_BEGIN .. '/+1,$y *'
+		silent execute ':/' .. PAT_BEGIN .. '/+1,$y a'
 	else
 		silent execute ':/' .. PAT_BEGIN .. '/+1,'
-			.. '/' .. PAT_END .. '/-1' .. 'y *'
+			.. '/' .. PAT_END .. '/-1' .. 'y a'
 	endif
+	# [GEMINI] In Vim9 script (`:def` functions), the compiler validates
+	# every line of code before execution, meaning an unreachable branch
+	# containing `@*` or `@+` still triggers a compile-time error if Vim was
+	# built without `+clipboard`.
+	if has('clipboard')
+		setreg('*', @a)
+	endif
+	setreg('"', @a)
+	@a = SAVE_REG
 enddef
