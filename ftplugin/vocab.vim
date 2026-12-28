@@ -3,9 +3,9 @@ vim9script
 import autoload 'vocab.vim' as VB
 
 nnoremap <buffer> <silent> <leader>fc
-	\ :call <sid>VB.SwitchTab(line('.'), line('.'))<cr>
+	\ :call <sid>VB.SwitchSeparator(line('.'), line('.'))<cr>
 vnoremap <buffer> <silent> <leader>fc
-	\ <esc>:call <sid>VB.SwitchTab(line("'<"), line("'>"))<cr>
+	\ <esc>:call <sid>VB.SwitchSeparator(line("'<"), line("'>"))<cr>
 
 nnoremap <buffer> <silent> <leader>fd
 	\ :call <sid>VB.FormatWord(line('.'), line('.'))<cr>
@@ -17,4 +17,4 @@ nnoremap <buffer> <silent> <cr>
 nnoremap <buffer> <silent> <c-cr>
 	\ :call <sid>VB.CopyWord()<cr>
 nnoremap <buffer> <silent> <s-cr>
-	\ :call <sid>VB.PasteLine()<cr>
+	\ :call <sid>VB.PasteLine(@*)<cr>
