@@ -134,8 +134,6 @@ nnoremap <unique> <c-h> <tab>
 map <unique> <space> <nop>
 # Yank to the end of line
 nnoremap <unique> Y y$
-# Insert <tab> or <space> based on cursor position & preceeding characters.
-#inoremap <silent> <unique> <tab> <esc>:call <sid>QC.InsertSmartTab()<cr>a
 
 # `Entire line` text object
 # https://www.reddit.com/r/vim/comments/6gjt02/fastest_way_to_copy_entire_line_without_the/

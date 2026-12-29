@@ -4,6 +4,8 @@ import autoload 'markdown.vim' as MD
 
 # :h ft-markdown-plugin
 setlocal foldmethod=expr
+# [GEMINI] The `g:MarkdownFold()` function is defined in Vim's built-in Markdown
+# filetype plugin at `$VIMRUNTIME/ftplugin/markdown.vim`.
 setlocal foldexpr=g:MarkdownFold()
 setlocal tabstop=8
 setlocal softtabstop=0

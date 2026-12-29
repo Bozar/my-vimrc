@@ -19,11 +19,12 @@ enddef
 
 # It causes more trouble than benefit to fork gVim. The function is reserved
 # for reference.
-export def ForkVim(is_gui: bool): void
-	if is_gui
-		!gvim
-	endif
-enddef
+
+#export def ForkVim(is_gui: bool): void
+	#if is_gui
+		#!gvim
+	#endif
+#enddef
 
 export def MaximizeWindow(is_win: bool, is_gui: bool): void
 	if is_win
@@ -36,19 +37,20 @@ enddef
 
 # This idea comes from 'Smart Tabs' plugin mentioned in an article:
 # https://dmitryfrank.com/articles/indent_with_tabs_align_with_spaces
-export def InsertSmartTab(): void
-	const SAVE_OPT: bool = &l:expandtab
 
-	# Insert leading <tab|space> based on user settings. Otherwise, ALWAYS
-	# insert <space> after non-blank characters.
-	if search('\v\S', 'bn', line('.')) !=# 0
-		setlocal expandtab
-	endif
-	if col('.') ==# 1
-		execute 'normal! I	'
-	else
-		execute 'normal! a	'
-	endif
-
-	&l:expandtab = SAVE_OPT
-enddef
+#export def InsertSmartTab(): void
+	#const SAVE_OPT: bool = &l:expandtab
+#
+	## Insert leading <tab|space> based on user settings. Otherwise, ALWAYS
+	## insert <space> after non-blank characters.
+	#if search('\v\S', 'bn', line('.')) !=# 0
+		#setlocal expandtab
+	#endif
+	#if col('.') ==# 1
+		#execute 'normal! I	'
+	#else
+		#execute 'normal! a	'
+	#endif
+#
+	#&l:expandtab = SAVE_OPT
+#enddef
