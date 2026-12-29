@@ -72,7 +72,10 @@ export def ArgaddLine(is_normal_mode: bool): void
 		add(lines, getline(i))
 	endfor
 
-	var command: string = 'argadd ' .. join(lines, ' ')
+	var command: string = 'argadd'
+	for item: string in lines
+		command ..= ' ' .. fnameescape(item)
+	endfor
 	const YES: string = 'y'
 	const EDIT: string = 'e'
 	const ASK: string = '[' .. command .. ']: [y/e/N]? '
@@ -91,7 +94,7 @@ export def CdLine(): void
 	var new_dir: string = expand(getline('.'))
 	if isdirectory(new_dir)
 		echom 'Old: ' .. getcwd()
-		execute ':cd ' .. new_dir
+		execute ':cd ' .. fnameescape(new_dir)
 		echom 'New: ' .. getcwd()
 	else
 		FM.EditFoldMarker(&filetype)
@@ -121,7 +124,7 @@ export def ExploreLine(): void
 	else
 		path = ''
 	endif
-	execute 'Explore ' .. path
+	execute 'Explore ' .. fnameescape(path)
 enddef
 
 def ExecuteCommand(command: string): void

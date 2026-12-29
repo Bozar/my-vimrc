@@ -36,10 +36,10 @@ let g:PRIVATE_DATA['MY_TAGS'] = join(g:PRIVATE_DATA['MY_TAGS'], ',')
 lockvar! g:PRIVATE_DATA
 
 if has('win32')
-	set packpath+=pack\path
-	set runtimepath+=runtime\path
-	cd working\dir
-	source path\to\vimrc
+	set packpath+=pack/path
+	set runtimepath+=runtime/path
+	cd working/dir
+	source path/to/vimrc
 else
 	set packpath+=pack/path
 	set runtimepath+=runtime/path

@@ -6,16 +6,16 @@ import autoload 'state.vim' as ST
 const FILE_NAME: string = TF.GetTempFileName('vim', 'session')
 
 export def SaveSession(): void
-	execute 'mksession! ' .. FILE_NAME
+	execute 'mksession! ' .. fnameescape(FILE_NAME)
 	nnoremap <f1> <Nop>
 	unsilent echom 'Session saved: ' .. FILE_NAME
 enddef
 
 export def LoadSession(): void
 	try
-		execute 'source ' .. FILE_NAME
+		execute 'source ' .. fnameescape(FILE_NAME)
 	catch /.*/
-		execute 'Explore ' .. getcwd()
+		execute 'Explore ' .. fnameescape(getcwd())
 		execute 'throw ' .. v:exception
 	endtry
 enddef
@@ -28,7 +28,7 @@ export def SaveListedBuffer(): void
 
 	for i: dict<any> in getbufinfo({'buflisted': 1})
 		file_name = expand('#' .. i['bufnr'] .. ':p')
-		add(command_list, '\ ' .. file_name)
+		add(command_list, '\ ' .. fnameescape(file_name))
 	endfor
 	add(command_list, COMMAND_TAIL)
 

@@ -139,25 +139,23 @@ export def SearchPattern(map_mode: number, search_file_index: number): void
 		? expand('<cword>')
 		: @"
 	const ESCAPE_PATTERN: string = shellescape(PATTERN, 1)
-
-	const SEARCH_FILE: string = search_files[search_file_index]
+	const SEARCH_FILE: string = expand(search_files[search_file_index])
 	const OUTPUT_FILE: string = TF.GetTempFileName(TF.LOC)
+	const COMMAND: string = 'grep -i ' .. ESCAPE_PATTERN .. ' -- '
+		.. shellescape(SEARCH_FILE) .. ' > ' .. shellescape(OUTPUT_FILE)
 
-	const COMMAND: string = 'grep -i ' .. ESCAPE_PATTERN .. ' '
-			.. SEARCH_FILE .. ' > ' .. OUTPUT_FILE
-
-	if file_readable(expand(SEARCH_FILE))
+	if filereadable(SEARCH_FILE)
 		system(COMMAND)
 		TF.GotoTempWindow(TF.LOC)
 		sort
+		if v:shell_error
+			echom 'Command failed: ' .. COMMAND
+			@" = COMMAND
+		else
+			@" = DEBUG ? COMMAND : PATTERN
+		endif
 	else
 		echom 'File not found: ' .. SEARCH_FILE
-	endif
-	if !!v:shell_error
-		echom 'Command failed: ' .. COMMAND
-		@" = COMMAND
-	else
-		@" = DEBUG ? COMMAND : PATTERN
 	endif
 enddef
 
@@ -204,8 +202,13 @@ export def FilterSearchResult(map_mode: number): void
 	elseif map_mode ==# MAP_VISUAL_SHIFT
 		execute 'g/' .. ESCAPE_PATTERN .. '/d _'
 	elseif map_mode ==# MAP_LEADER
-		execute ':%!awk ''BEGIN {IGNORECASE=1; FS="\t"} ' ..
-			'$5 ~ /' .. PATTERN .. '/'''
+		# :%! passes the command through Ex, then the shell. The inner
+		# escape() protects the awk regex, shellescape() protects the shell,
+		# and the outer escape() protects Ex's :! substitutions (% # !).
+		execute ':%!awk ' .. escape(shellescape(
+			'BEGIN {IGNORECASE=1; FS="\t"} $5 ~ /'
+			.. escape(PATTERN, '\/') .. '/'
+		), '!%#')
 	endif
 	:1
 enddef

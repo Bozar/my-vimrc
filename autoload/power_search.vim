@@ -270,7 +270,10 @@ def ExeCmdYank(command: string): string
 enddef
 
 def GetCmdGrep(pattern: string, path: string): string
-	const COMMAND: string = 'vim /' .. pattern .. '/j ' .. path
+	# Quote an existing literal path. Leave globs (e.g. `**/*.vim`) intact.
+	const IS_LITERAL: bool = filereadable(path) || isdirectory(path)
+	const ESCAPED_PATH: string = IS_LITERAL ? fnameescape(path) : path
+	const COMMAND: string = 'vim /' .. pattern .. '/j ' .. ESCAPED_PATH
 	return COMMAND
 enddef
 

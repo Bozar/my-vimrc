@@ -129,6 +129,8 @@ catch /^Vim\%((\a\+)\)\=:E474/
 endtry
 
 if exists('g:PRIVATE_DATA')
+	# NOTE: In 'MY_TAGS', paths containing spaces or comma (`,`) cannot be
+	# parsed correctly.
 	execute 'set tags+=' .. get(g:PRIVATE_DATA, 'MY_TAGS', '')
 endif
 

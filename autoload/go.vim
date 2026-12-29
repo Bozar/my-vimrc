@@ -1,7 +1,7 @@
 vim9script
 
 export def AutoFormat(): void
-	system('go fmt ' .. expand('%'))
+	system('go fmt ' .. shellescape(expand('%')))
 	edit
 #	!go fmt %
 #	!go fmt % | go vet %

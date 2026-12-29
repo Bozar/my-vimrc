@@ -54,7 +54,7 @@ export def SaveLoadText(): void
 
 	ST.SaveState()
 	if INPUT ==# 's'
-		execute 'write! ' .. BACKUP_FILE
+		execute 'write! ' .. fnameescape(BACKUP_FILE)
 		:%delete
 	elseif INPUT ==# 'l'
 		if filereadable(BACKUP_FILE)
@@ -71,7 +71,7 @@ export def OpenTempFile(full_file_name: string): void
 	if BUF_NR ># 0
 		execute ':' .. BUF_NR .. 'buffer'
 	else
-		execute 'edit ' .. full_file_name
+		execute 'edit ' .. fnameescape(full_file_name)
 	endif
 enddef
 
