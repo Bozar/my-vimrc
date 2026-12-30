@@ -10,12 +10,11 @@ export const LOC: string = 'loc'
 export const NPAD: string = 'npad'
 export const BUFL: string = 'bufl'
 
-const SAVE_LOAD_PROMPT: string = '[S]ave or [L]oad text? '
 const BACKUP_EXTENSION: string = '.bak'
 
 export def GotoTempWindow(
-		file_extension: string, file_name: string = DEFAULT_NAME,
-		is_new_win: bool = v:true
+	file_extension: string, file_name: string = DEFAULT_NAME,
+	is_new_win: bool = v:true
 ): void
 	const FILE_NAME: string = GetTempFileName(file_extension, file_name)
 	const WIN_NUMBER: number = GetTempWindowNumber(FILE_NAME)
@@ -30,15 +29,15 @@ export def GotoTempWindow(
 enddef
 
 export def GotoTempBuffer(
-		file_extension: string, file_name: string = DEFAULT_NAME
+	file_extension: string, file_name: string = DEFAULT_NAME
 ): void
 	const FILE_NAME: string = GetTempFileName(file_extension, file_name)
 	OpenTempFile(FILE_NAME)
 enddef
 
 export def GetTempFileName(
-		file_extension: string, file_name: string = DEFAULT_NAME,
-		has_path: bool = v:true
+	file_extension: string, file_name: string = DEFAULT_NAME,
+	has_path: bool = v:true
 ): string
 	const FILE_NAME: string = file_name .. '.' .. file_extension
 	if has_path
@@ -49,21 +48,14 @@ export def GetTempFileName(
 enddef
 
 export def SaveLoadText(): void
-	unsilent const INPUT: string = input(SAVE_LOAD_PROMPT)
 	const BACKUP_FILE: string = expand('%') .. BACKUP_EXTENSION
-
-	ST.SaveState()
-	if INPUT ==# 's'
-		execute 'write! ' .. fnameescape(BACKUP_FILE)
-		:%delete
-	elseif INPUT ==# 'l'
-		if filereadable(BACKUP_FILE)
-			:%delete
-			:0put = readfile(BACKUP_FILE)
-			:1
-		endif
-	endif
-	ST.LoadState()
+	const PROMPTS: list<string> = ['Load', 'Save']
+	popup_menu(PROMPTS, {
+		title: ' Stash ',
+		callback: (id: number, result: number) => {
+			SaveLoad(result, BACKUP_FILE)
+		}
+	})
 enddef
 
 export def OpenTempFile(full_file_name: string): void
@@ -94,4 +86,24 @@ def GetTempDirectory(): string
 	const TMP_WIN: string = $TEMP
 	const TMP_LINUX: string = '/var/tmp'
 	return (len(TMP_WIN) ># 0) ? TMP_WIN : TMP_LINUX
+enddef
+
+# Callback `result`, `index + 1`: ['Load', 'Save']
+def SaveLoad(result: number, backup: string): void
+	if result <# 1
+		return
+	endif
+
+	ST.SaveState()
+	if result ==# 1
+		if filereadable(backup)
+			:%delete _
+			:0put = readfile(backup)
+			:$delete _
+		endif
+	elseif result ==# 2
+		execute 'write! ' .. fnameescape(backup)
+		:%delete
+	endif
+	ST.LoadState()
 enddef
