@@ -111,6 +111,8 @@ vnoremap <silent> <unique> <tab>
 
 inoremap <unique> ,, <-
 inoremap <unique> ,. ->
+inoremap <unique> ;, <=
+inoremap <unique> ;. =>
 inoremap <unique> ,< <><left>
 
 noremap! <unique> ( ()<left>
