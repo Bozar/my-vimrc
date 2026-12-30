@@ -21,14 +21,19 @@ export def CopySnippet(): void
 	final INPUT_TO_MARKER: dict<string> = {}
 	final PROMPT: list<string> = []
 	ParseMarker(RAW_MARKER, INPUT_TO_MARKER, PROMPT)
-	#unsilent echo INPUT_TO_MARKER
-	#unsilent echo PROMPT
-	unsilent const INPUT: string = input(join(PROMPT, "\n") .. "\n> ")
-	if has_key(INPUT_TO_MARKER, INPUT)
-		CopyLine(INPUT_TO_MARKER[INPUT])
-	else
-		CopyLine(MARKER_CHAT)
-	endif
+	const OPTION: list<string> = sort(values(INPUT_TO_MARKER))
+	popup_menu(OPTION, {
+		title: ' Snippet ',
+		filter: (id: number, key: string) => {
+			return FilterOption(id, key, OPTION, INPUT_TO_MARKER)
+		},
+		callback: (id: number, result: number) => {
+			if result <# 1
+				return
+			endif
+			CopyLine(OPTION[result - 1])
+		}
+	})
 enddef
 
 export def AddLabel(): void
@@ -49,7 +54,7 @@ export def ClearChat(): void
 	ST.LoadState()
 enddef
 
-# Google AI teaches me a clever trick to nest `[]` inside `[]`: `[][]`.
+# Gemini teaches me a clever trick to nest `[]` inside `[]`: `[][]`.
 # REFER: `:h /\]`.
 def GetMarker(): string
 	ST.SaveState()
@@ -114,4 +119,19 @@ def CopyLine(marker: string): void
 	endif
 	setreg('"', @a)
 	@a = SAVE_REG
+enddef
+
+# Avoid using `j/k` as a `key` if possible. They will be hijacked here.
+def FilterOption(
+	id: number, key: string,
+	option: list<string>, input_dict: dict<string>
+): bool
+	const IDX: number = index(option, get(input_dict, key, ''))
+	if IDX >=# 0
+		# The `result` in `callback()` is 1 greater than the actual
+		# index value.
+		popup_close(id, IDX + 1)
+		return v:true
+	endif
+	return popup_filter_menu(id, key)
 enddef
