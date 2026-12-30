@@ -19,7 +19,7 @@ export const FILE_AD: number = 2
 
 const MAX_SEARCH_FILE: number = 3
 const SEARCH_FILE_HEAD: string = '\v\C^SEARCH_FILE'
-		.. '(-' .. toupper(hostname()) .. '){0,1}' .. '$'
+	.. '(-' .. toupper(hostname()) .. '){0,1}' .. '$'
 const SEARCH_FILE_OUTPUT: list<string> = ['Glo: ', 'Ref_1: ', 'Ref_2: ']
 
 const LABEL_MARK: string = '#MARK#'
@@ -29,7 +29,7 @@ const LABEL_CR: string = '#CR#'
 const PATTERN_MARK: string = '\v\C' .. LABEL_MARK
 const PATTERN_END: string = '\v\C\t' .. LABEL_END .. '$'
 const PATTERN_MARK_OR_END: string = '\v\C\t(' .. LABEL_MARK .. '|'
-		.. LABEL_END .. ')'
+	.. LABEL_END .. ')'
 const PATTERN_CR: string = '\v\C' .. LABEL_CR
 # 1a2b3c-d4e5f6-...-7x8y9z
 const PATTERN_GUID: string = '\v^((\a|\d)+-)+(\a|\d)+$'
@@ -202,13 +202,16 @@ export def FilterSearchResult(map_mode: number): void
 	elseif map_mode ==# MAP_VISUAL_SHIFT
 		execute 'g/' .. ESCAPE_PATTERN .. '/d _'
 	elseif map_mode ==# MAP_LEADER
-		# :%! passes the command through Ex, then the shell. The inner
-		# escape() protects the awk regex, shellescape() protects the shell,
-		# and the outer escape() protects Ex's :! substitutions (% # !).
-		execute ':%!awk ' .. escape(shellescape(
-			'BEGIN {IGNORECASE=1; FS="\t"} $5 ~ /'
-			.. escape(PATTERN, '\/') .. '/'
-		), '!%#')
+		# `:%!` passes the command through Ex, then the shell. The inner
+		# `escape()` protects the awk regex, `shellescape()` protects
+		# the shell, and the outer `escape()` protects Ex's `:!`
+		# substitutions (`'%#!'`).
+		execute ':%!awk ' .. escape(
+			shellescape(
+				'BEGIN {IGNORECASE=1; FS="\t"} $5 ~ /'
+				.. escape(PATTERN, '\/') .. '/'
+			),
+		'!%#')
 	endif
 	:1
 enddef
@@ -236,8 +239,8 @@ enddef
 
 export def RemoveLabel(map_mode: number, is_remove_all: bool): void
 	const COMMAND_RANGE: string = (map_mode ==# MAP_NORMAL)
-			? ':.'
-			: ":'<, '>"
+		? ':.'
+		: ":'<, '>"
 
 	ST.SaveState()
 	if is_remove_all
@@ -253,7 +256,7 @@ def AddSnippetGlossary(current_line: string): void
 
 	if (current_line ==# '') && HasFullSnippet()
 		execute ':s/^/\r' .. snippet_source .. '\t' .. snippet_target
-				.. '\t' .. GLOSSARY_TAG[0]
+			.. '\t' .. GLOSSARY_TAG[0]
 	elseif len(split_line) ==# NORMAL_LENGTH
 		const CURRENT_TAG: string = split_line[NORMAL_LENGTH - 1]
 		const CURRENT_INDEX: number = index(GLOSSARY_TAG, CURRENT_TAG)
@@ -261,7 +264,7 @@ def AddSnippetGlossary(current_line: string): void
 		var new_tag: string
 
 		if (CURRENT_INDEX ==# -1)
-				|| (CURRENT_INDEX + 1 >=# len(GLOSSARY_TAG))
+			|| (CURRENT_INDEX + 1 >=# len(GLOSSARY_TAG))
 			new_tag = GLOSSARY_TAG[0]
 		else
 			new_tag = GLOSSARY_TAG[CURRENT_INDEX + 1]
@@ -276,10 +279,10 @@ def AddSnippetTarget(): void
 	const ESCAPE_TARGET: string = PS.EscapeSubstitution(snippet_target)
 
 	unsilent const INPUT: string = input(''
-			.. 'Source: [' .. ESCAPE_SOURCE .. ']' .. EOL
-			.. 'Target: [' .. ESCAPE_TARGET .. ']' .. EOL
-			.. '[I]nsert|[A]ppend text, [C]opy command' .. EOL
-			.. '> '
+		.. 'Source: [' .. ESCAPE_SOURCE .. ']' .. EOL
+		.. 'Target: [' .. ESCAPE_TARGET .. ']' .. EOL
+		.. '[I]nsert|[A]ppend text, [C]opy command' .. EOL
+		.. '> '
 	)
 
 	ST.SaveState()
@@ -287,17 +290,20 @@ def AddSnippetTarget(): void
 	execute 'normal! ]z'
 	const END_LINE: number = line('.')
 	const COMMAND_INSERT: string = ':' .. START_LINE .. ',' .. END_LINE
-			.. 'g/' .. ESCAPE_SOURCE .. '/'
-			.. 's/' .. PATTERN_REPLACE_TARGET
-			.. '/\1' .. ESCAPE_TARGET .. '\2\3/'
+		.. 'g/' .. ESCAPE_SOURCE .. '/'
+		.. 's/' .. PATTERN_REPLACE_TARGET
+		.. '/\1' .. ESCAPE_TARGET .. '\2\3/'
 	const COMMAND_APPEND: string = ':' .. START_LINE .. ',' .. END_LINE
-			.. 'g/' .. ESCAPE_SOURCE .. '/'
-			.. 's/' .. PATTERN_REPLACE_TARGET
-			.. '/\1\2' .. ESCAPE_TARGET .. '\3/'
+		.. 'g/' .. ESCAPE_SOURCE .. '/'
+		.. 's/' .. PATTERN_REPLACE_TARGET
+		.. '/\1\2' .. ESCAPE_TARGET .. '\3/'
 
 	var save_command: string = ''
 
 	execute ':' START_LINE
+	# An input may contain several options (`abc`). Each of them (`a`, `b`
+	# and `c` will be processed in a cascading way. Therefore
+	# `INPUT =~# INPUT_I`, rather than `==#`, is the correct condition.)
 	if search(ESCAPE_SOURCE, 'cnW', END_LINE) ># 0
 		if INPUT =~# INPUT_I
 			save_command = COMMAND_INSERT
@@ -325,11 +331,11 @@ export def JoinLine(): void
 		return
 	endif
 	execute 'g/' .. PATTERN_BROKEN_LINE .. '/'
-			.. ':.,/' .. PATTERN_END .. '/-1'
-			.. 's/\v$/' .. LABEL_CR .. '/'
+		.. ':.,/' .. PATTERN_END .. '/-1'
+		.. 's/\v$/' .. LABEL_CR .. '/'
 	execute ':%s/\v\C(' .. LABEL_CR .. ')+$/' .. LABEL_CR .. '/ge'
 	execute 'g/' .. LABEL_CR .. '$/'
-			.. ':.,/' .. PATTERN_END .. '/' .. 'join!'
+		.. ':.,/' .. PATTERN_END .. '/' .. 'join!'
 enddef
 
 export def AutoFormat(): void
@@ -361,7 +367,7 @@ def CopySnippetNormal(split_line: list<string>): void
 		# range(0, 10) -> 0, 1, ..., 10
 		for i: number in range(0, SPLIT_LENGTH - 1)
 			if (split_line[i] ==# LABEL_MARK)
-					&& (i + 2 <=# SPLIT_LENGTH)
+				&& (i + 2 <=# SPLIT_LENGTH)
 				mark_index = i
 				break
 			endif
@@ -380,11 +386,11 @@ enddef
 
 def CopySnippetVisual(reg_text: string): void
 	unsilent const INPUT: string = input(
-			'Source A: ' .. snippet_source .. EOL
-			.. 'Target B: ' .. snippet_target .. EOL
-			.. 'Register ": ' .. reg_text .. EOL
-			.. 'Overwrite [A|B], [S]wap A & B' .. EOL
-			.. '> '
+		'Source A: ' .. snippet_source .. EOL
+		.. 'Target B: ' .. snippet_target .. EOL
+		.. 'Register ": ' .. reg_text .. EOL
+		.. 'Overwrite [A|B], [S]wap A & B' .. EOL
+		.. '> '
 	)
 
 	if INPUT =~# INPUT_A
