@@ -33,12 +33,12 @@ export const TEXT_BLOCK: dict<any> = {
 		'%I%%P%',
 	],
 	'fuu;': [
-		'export def %I%%P%(): %P%',
+		'export def %I%%P%(%P%): %P%',
 		'%S%%P%',
 		'enddef',
 	],
 	'fu;': [
-		'def %I%%P%(): %P%',
+		'def %I%%P%(%P%): %P%',
 		'%S%%P%',
 		'enddef',
 	],
