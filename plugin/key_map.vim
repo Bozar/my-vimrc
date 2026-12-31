@@ -6,7 +6,7 @@ import autoload 'layout.vim' as LT
 import autoload 'scroll.vim' as SC
 import autoload 'session.vim' as SS
 import autoload 'power_search.vim' as PS
-import autoload 'quick_command.vim' as QC
+#import autoload 'my_command.vim' as MC
 import autoload 'fold_marker.vim' as FM
 import autoload 'tab_page.vim' as TP
 import autoload 'format_text.vim' as FT
