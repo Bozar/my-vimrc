@@ -19,7 +19,8 @@ try
 		# No italics.
 		g:solarized_italics = 0
 		# Use red cursor if possible. Does not work in terminal. :(
-		g:solarized_old_cursor_style = 0
+		#g:solarized_old_cursor_style = 0
+		g:solarized_old_cursor_style = 1
 		# Enable more syntax highlighting groups.
 		g:solarized_extra_hi_groups = 1
 	endif
@@ -120,6 +121,9 @@ set matchpairs+=《:》
 set matchpairs+=“:”
 set matchpairs+=‘:’
 set matchpairs+=（:）
+set matchpairs+=【:】
+set matchpairs+=「:」
+set matchpairs+=『:』
 
 set completeopt+=longest,noselect
 # 'fuzzy' is a relative new complete option.
