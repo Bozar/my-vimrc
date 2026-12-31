@@ -22,16 +22,28 @@ export def CopySnippet(): void
 	final PROMPT: list<string> = []
 	ParseMarker(RAW_MARKER, INPUT_TO_MARKER, PROMPT)
 	const OPTION: list<string> = sort(values(INPUT_TO_MARKER))
+	var is_upper_case: bool = v:false
 	popup_menu(OPTION, {
 		title: ' Snippet ',
+		# A single letter can be entered as a shortcut key. Other
+		# `key: string` can only selected by menu operation.
 		filter: (id: number, key: string) => {
-			return FilterOption(id, key, OPTION, INPUT_TO_MARKER)
+			if (key =~# '[a-zA-Z]') && (key ==# toupper(key))
+				is_upper_case = v:true
+			endif
+			return FilterOption(
+				id, tolower(key), OPTION, INPUT_TO_MARKER
+			)
 		},
 		callback: (id: number, result: number) => {
 			if result <# 1
 				return
 			endif
-			CopyLine(OPTION[result - 1])
+			if is_upper_case
+				DelLine(OPTION[result - 1])
+			else
+				CopyLine(OPTION[result - 1])
+			endif
 		}
 	})
 enddef
@@ -42,16 +54,14 @@ export def AddLabel(): void
 		.. HEAD_END .. MARKER .. '/'
 enddef
 
-# NOTE: Expand this function if I need to clear text outside `chat` block.
-export def ClearChat(): void
-	const LABEL: string = '^' .. HEAD_BEGIN .. '\[C\]HAT$'
-	const LINE_NR: number = search(LABEL, 'cnw')
-	if (LINE_NR ==# 0) || (LINE_NR ==# line('$'))
+export def DelLine(marker: string = '[C]HAT'): void
+	const LINE_NUMBERS: list<number> = GetLineNumber(marker)
+	if len(LINE_NUMBERS) <# 2
 		return
 	endif
-	ST.SaveState()
-		execute ':/' .. LABEL .. '/+1,$ d _'
-	ST.LoadState()
+	const LN_BEGIN: number = LINE_NUMBERS[0]
+	const LN_END: number = LINE_NUMBERS[1]
+	silent execute ':' .. LN_BEGIN .. ',' .. LN_END .. ' d _'
 enddef
 
 # Gemini teaches me a clever trick to nest `[]` inside `[]`: `[][]`.
@@ -98,18 +108,14 @@ def ParseMarker(
 enddef
 
 def CopyLine(marker: string): void
-	const PAT_BEGIN: string = '\V\C\^' .. HEAD_BEGIN .. marker .. '\$'
-	const PAT_END: string = '\V\C\^' .. HEAD_END .. marker .. '\$'
-	if search(PAT_BEGIN, 'cnw') ==# 0
+	const LINE_NUMBERS: list<number> = GetLineNumber(marker)
+	if len(LINE_NUMBERS) <# 2
 		return
 	endif
+	const LN_BEGIN: number = LINE_NUMBERS[0]
+	const LN_END: number = LINE_NUMBERS[1]
 	const SAVE_REG: string = @a
-	if search(PAT_END, 'cnw') ==# 0
-		silent execute ':/' .. PAT_BEGIN .. '/+1,$y a'
-	else
-		silent execute ':/' .. PAT_BEGIN .. '/+1,'
-			.. '/' .. PAT_END .. '/-1' .. 'y a'
-	endif
+	silent execute ':' .. LN_BEGIN .. ',' .. LN_END .. ' y a'
 	# [GEMINI] In Vim9 script (`:def` functions), the compiler validates
 	# every line of code before execution, meaning an unreachable branch
 	# containing `@*` or `@+` still triggers a compile-time error if Vim was
@@ -121,7 +127,7 @@ def CopyLine(marker: string): void
 	@a = SAVE_REG
 enddef
 
-# Avoid using `j/k` as a `key` if possible. They will be hijacked here.
+# Avoid using `j/k/x` as a `key` if possible. They will be hijacked here.
 def FilterOption(
 	id: number, key: string,
 	option: list<string>, input_dict: dict<string>
@@ -134,4 +140,24 @@ def FilterOption(
 		return v:true
 	endif
 	return popup_filter_menu(id, key)
+enddef
+
+def GetLineNumber(marker: string): list<number>
+	const LBL_BEGIN: string = '^\V\C\^' .. HEAD_BEGIN .. marker .. '\$'
+	const LBL_END: string = '^\V\C\^' .. HEAD_END .. marker .. '\$'
+	const LN_BEGIN: number = search(LBL_BEGIN, 'cnw')
+	const TRY_END: number = search(LBL_END, 'cnw')
+	const LN_LAST: number = line('$')
+	const LN_END: number = (TRY_END ==# 0) ? LN_LAST : TRY_END
+
+	# 1. `BEGIN` is not found.
+	# 2. `BEGIN` is the last line.
+	# 3. `BEGIN` is after `END`.
+	if (LN_BEGIN ==# 0) || (LN_BEGIN ==# LN_LAST)
+		|| ((LN_BEGIN + 1 >=# LN_END) && (LN_END <# LN_LAST))
+		return []
+	endif
+	const EDIT_BEGIN: number = LN_BEGIN + 1
+	const EDIT_END: number = (LN_END ==# LN_LAST) ? LN_END : (LN_END - 1)
+	return [EDIT_BEGIN, EDIT_END]
 enddef
