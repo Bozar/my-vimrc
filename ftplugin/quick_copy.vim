@@ -1,14 +1,14 @@
 vim9script
 
-import autoload 'ai_chat.vim' as AI
+import autoload 'quick_copy.vim' as QCP
 
 nnoremap <buffer> <silent> <cr>
-	\ :call <sid>AI.CopySnippet()<cr>
+	\ :call <sid>QCP.CopySnippet()<cr>
 nnoremap <buffer> <silent> <c-cr>
-	\ :call <sid>AI.DelLine()<cr>
+	\ :call <sid>QCP.DelLine('QUICK_[C]OPY')<cr>
 
 nnoremap <buffer> <silent> <leader>fc
-	\ :call <sid>AI.AddLabel()<cr>
+	\ :call <sid>QCP.AddLabel()<cr>
 
 # NOTE:
 # 1. Press `v` to enter visual mode. The line cannot be empty. Otherwise it may
@@ -17,4 +17,4 @@ nnoremap <buffer> <silent> <leader>fc
 # the line is selected.
 vnoremap <buffer> <silent> <leader>fc
 	\ s[<c-r>"]<esc>h
-	\ :call <sid>AI.AddLabel()<cr>
+	\ :call <sid>QCP.AddLabel()<cr>

@@ -10,7 +10,6 @@ import autoload 'state.vim' as ST
 const HEAD_BEGIN: string = '===BEGIN_'
 const HEAD_END: string = '===END_'
 const MAX_MARKER_PER_LINE: number = 5
-const MARKER_CHAT: string = '[C]HAT'
 
 export def CopySnippet(): void
 	const RAW_MARKER: string = GetMarker()
@@ -54,7 +53,7 @@ export def AddLabel(): void
 		.. HEAD_END .. MARKER .. '/'
 enddef
 
-export def DelLine(marker: string = '[C]HAT'): void
+export def DelLine(marker: string): void
 	const LINE_NUMBERS: list<number> = GetLineNumber(marker)
 	if len(LINE_NUMBERS) <# 2
 		return
